@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-# 把 app 包里所有带沙盒/团队身份 entitlement 的嵌套代码改成去沙盒重签
+# 把 app 包里所有嵌套代码由内向外 ad-hoc 重签：
+#   - 去掉沙盒/身份类 entitlement
+#   - 凡带 hardened runtime 的一律加 com.apple.security.cs.disable-library-validation
+#     （否则 adhoc 主程序会拒绝加载仍是腾讯签名的 dylib，表现为视频/小程序黑屏）
+# 用法: stripsb.py <App路径> [外层entitlements.plist]
 import subprocess, os, sys, plistlib, tempfile
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '/Applications/WeChat.app'
@@ -9,6 +13,7 @@ RM_KEYS = {'com.apple.security.app-sandbox',
            'com.apple.developer.team-identifier',
            'com.apple.security.application-groups',
            'com.apple.security.inherit'}
+LV_KEY = 'com.apple.security.cs.disable-library-validation'
 MACHO_MAGICS = (b'\xcf\xfa\xed\xfe', b'\xce\xfa\xed\xfe',
                 b'\xca\xfe\xba\xbe', b'\xca\xfe\xba\xbf', b'\x7fELF')
 
@@ -16,27 +21,31 @@ def get_ent(p):
     r = subprocess.run(['codesign', '-d', '--entitlements', ':-', p],
                        capture_output=True)
     if r.returncode != 0 or not r.stdout:
-        return None
+        return {}
     try:
         return plistlib.loads(r.stdout)
     except Exception:
-        return None
+        return {}
 
-def has_runtime(p):
+def is_hardened(p):
     r = subprocess.run(['codesign', '-dvvv', p], capture_output=True, text=True)
-    return '0x' in r.stderr and 'runtime' in r.stderr
+    return 'runtime' in r.stderr
 
 def resign(p, ent):
+    ent = {k: v for k, v in (ent or {}).items() if k not in RM_KEYS}
+    if is_hardened(p):
+        ent[LV_KEY] = True
     with tempfile.NamedTemporaryFile(suffix='.plist', delete=False) as f:
         plistlib.dump(ent, f)
         tmp = f.name
     cmd = ['codesign', '--force']
-    if has_runtime(p):
+    if is_hardened(p):
         cmd += ['--options', 'runtime']
     cmd += ['--entitlements', tmp, '-s', '-', p]
     r = subprocess.run(cmd, capture_output=True, text=True)
     os.unlink(tmp)
-    print(('OK  ' if r.returncode == 0 else 'FAIL'), p.replace(ROOT, ''), '|', (r.stderr or '').strip()[:120])
+    print(('OK  ' if r.returncode == 0 else 'FAIL'), p.replace(ROOT, ''),
+          '|', (r.stderr or '').strip()[:120])
     return r.returncode == 0
 
 bundles, execs = [], []
@@ -56,31 +65,28 @@ for dp, dns, fns in os.walk(ROOT):
             continue
         execs.append(p)
 
-in_bundle = set()
-for b in bundles:
-    for e in execs:
-        if e.startswith(b + '/'):
-            in_bundle.add(e)
+in_bundle = {e for b in bundles for e in execs if e.startswith(b + '/')}
 
 count = 0
-for b in sorted(bundles, key=len, reverse=True):  # 先内后外
+# 1) 所有嵌套 bundle（由内向外），adhoc+hardened 的一律重签并关 LV
+for b in sorted(bundles, key=len, reverse=True):
     if b == ROOT:
         continue
-    ent = get_ent(b)
-    if ent and 'com.apple.security.app-sandbox' in ent:
-        ent2 = {k: v for k, v in ent.items() if k not in RM_KEYS}
-        if resign(b, ent2):
+    flags = subprocess.run(['codesign', '-dvvv', b], capture_output=True, text=True).stderr
+    if 'adhoc' in flags or get_ent(b):
+        if resign(b, get_ent(b)):
             count += 1
+# 2) 独立可执行文件（crashpad_handler 等）
 for e in execs:
     if e in in_bundle:
         continue
-    ent = get_ent(e)
-    if ent and ('com.apple.security.app-sandbox' in ent or 'com.apple.security.inherit' in ent):
-        ent2 = {k: v for k, v in ent.items() if k not in RM_KEYS}
-        if resign(e, ent2):
+    if is_hardened(e) or get_ent(e):
+        if resign(e, get_ent(e)):
             count += 1
+# 3) 外层
 if MAIN_ENT:
-    ent = get_ent(ROOT) or {}
-    if resign(ROOT, {k: v for k, v in plistlib.load(open(MAIN_ENT, 'rb')).items() if k not in RM_KEYS}):
+    ent = plistlib.load(open(MAIN_ENT, 'rb'))
+    ent[LV_KEY] = True
+    if resign(ROOT, ent):
         count += 1
 print(f'共重签 {count} 处')
