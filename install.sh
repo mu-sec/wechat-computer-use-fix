@@ -44,11 +44,11 @@ python3 "$DIR/tools/stripsb.py" "$STAGE/WeChat.app" "$STAGE/ent.plist"
 
 echo "== 5/6 备份原包并换件"
 mkdir -p "$(dirname "$BACKUP")"
-# 清掉 /Applications 里可能残留的旧版备份（同 bundle id 的"影子包"会毒化 TCC 授权）
+# 新旧备份可能是不同版本，不自动删除其中任何一份。
 if [ -d /Applications/WeChat.orig.app ]; then
-  if [ -d "$BACKUP" ]; then
-    echo "   删除 /Applications/WeChat.orig.app 影子包（已有备份于 ${BACKUP}）"
-    rm -rf /Applications/WeChat.orig.app
+  if [ -e "$BACKUP" ] || [ -L "$BACKUP" ]; then
+    echo "备份位置冲突。已停止替换，保留当前应用及两处备份。" >&2
+    exit 1
   else
     echo "   迁移旧位置备份到 ${BACKUP}"
     mv /Applications/WeChat.orig.app "$BACKUP"
@@ -90,7 +90,8 @@ sudo -u "$REAL_USER" \
 sudo -u "$REAL_USER" tccutil reset All com.tencent.xinWeChat >/dev/null 2>&1 || true
 
 echo
-echo "✅ 安装完成。还差两步手动操作（只需一次）："
+echo "以下三项仅为提示。应用启动、账号状态及权限尚未验证。"
+echo "完全磁盘访问和屏幕录制涉及敏感数据，请先阅读 README.md 中的免责声明和 LICENSE，按需决定授权。"
 echo "   1) 系统设置 → 隐私与安全性 → 完全磁盘访问权限："
 echo "      删除列表里的旧「微信」条目（如有），点＋重新添加 /Applications/WeChat.app 并打开开关。"
 echo "      （不做这步：微信会启动后 1 秒内静默退出——重签后旧授权对不上新签名。）"
@@ -99,7 +100,5 @@ echo "      同样删除旧「微信」条目并重新添加（微信的截图�
 echo "      屏幕录制授权必须重新打开微信才生效。"
 echo "   3) 打开微信、扫码登录；首次「正在进入」会明显变慢（重建登录态+全量同步），属正常副作用，别中途强退。"
 echo
-echo "   验证: swift $DIR/tools/sharing_check.swift  → 主窗口应为 sharingState=1"
-echo "         screencapture -x /tmp/t.png          → 截图应能看到微信聊天内容"
 echo "   回滚: sudo bash $DIR/rollback.sh"
 sudo -u "$REAL_USER" open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles" || true

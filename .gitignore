@@ -4,3 +4,21 @@ __pycache__/
 *.dylib
 *.o
 dist/
+
+# 本地应用、备份和诊断材料 / Local apps, backups and diagnostics
+*.app/
+*.app.zip
+*.dSYM/
+*.log
+*.crash
+*.ips
+/wx-backup/
+/captures/
+/diagnostics/
+/private/
+
+# 本地签名材料 / Local signing material
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile

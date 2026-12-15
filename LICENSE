@@ -1,111 +1,160 @@
-codex-skydive-wechat-mac — Personal Use Only License 1.0
-codex-skydive-wechat-mac 个人自用许可协议 1.0
+wechat-computer-use-fix  |  个人自用许可协议 1.1  /  Personal Use Only License 1.1
+原项目名 / Earlier names    wechat-capture-patch, codex-skydive-wechat-mac
+版权所有 / Copyright (c) 2026 Yilin Li (GitHub: mu-sec)
+保留所有权利 / All rights reserved.
 
-Copyright (c) 2026 Yilin Li (GitHub: mu-sec). All rights reserved.
-版权所有 (c) 2026 Yilin Li（GitHub: mu-sec）。保留所有权利。
+重要提示 / Important notice
 
-本软件（包括源代码、脚本、文档及随附的二进制文件，以下统称“本软件”）
-仅按以下条款授权使用。使用、复制、修改或运行本软件，即视为已阅读、
-理解并同意本协议的全部条款；如不同意，请勿使用本软件并立即删除
-所持有的全部副本。
+仅限个人非商业使用。请特别阅读第 2、3、5、6 条和 README.md 中的免责
+声明与隐私提醒。若不同意，请勿行使本许可授予的权利。你依法独立享有
+的权利不受影响。
 
-This Software (including source code, scripts, documentation and any
-accompanying binaries, collectively "the Software") is licensed only
-under the terms below. By using, copying, modifying or running the
-Software, you acknowledge that you have read, understood and agree to
-be bound by all of these terms. If you do not agree, do not use the
-Software and immediately delete all copies in your possession.
+Personal, non-commercial use only. Read sections 2, 3, 5 and 6 and the
+disclaimer and privacy warnings in README.md carefully. If you disagree,
+do not exercise the rights granted by this license. Rights you have
+independently under applicable law remain unaffected.
 
-1. 许可范围（Permitted Use）
-   仅在本人（自然人）拥有或合法控制的设备、以及本人微信账号上，授予
-   为个人学习、研究、测试或非商业自用目的查看、复制、修改并运行本软件
-   的有限、非独占、不可转让、可撤销的许可。本软件仅限下载者本人自用，
-   不得提供给任何第三方使用。
+1. 适用范围 / Scope
 
-   Permission is granted, solely to natural persons, to view, copy,
-   modify and run the Software for personal, non-commercial, self-use
-   purposes on devices and WeChat accounts that the user owns or
-   lawfully controls. The Software is for the individual downloader's
-   own personal use only and may not be made available to any third
-   party for use.
+本许可仅适用于随附本版本许可、且许可方有权授权的源代码、脚本、文档
+和其他项目文件（合称“本项目”）。本许可不授予第三方软件、服务、商标、
+账号或数据的任何权利。此前获得的副本仍依其原有授权处理。
 
-2. 禁止行为（Prohibited Use）
-   未经版权人事先书面许可，不得：
-   (a) 将本软件用于任何商业目的，包括但不限于对外提供服务、收费、
-       集成进商业产品、在生产经营或企业内部生产环境中使用；
-   (b) 再分发、转售、出租、出借、公开传播本软件或其任何修改版本、
-       衍生版本（无论源代码还是二进制形式，无论是否收费）；
-   (c) 将本软件用于访问、控制、监视他人设备、账号或数据，或用于
-       任何未经授权的自动化操作；
-   (d) 将本软件用于违反适用法律法规或第三方服务条款（包括但不限于
-       腾讯/微信的服务条款、Apple 的许可条款）的行为；
-   (e) 移除或篡改本许可声明及版权声明。
+This license covers only the source code, scripts, documentation and other
+project files supplied with this version of the license that the licensor
+has authority to license (the Project). It grants no rights in third-party
+software, services, marks, accounts or data. Earlier copies remain subject
+to the permissions under which they were obtained.
 
-   Without the prior written permission of the copyright holder, you
-   may not:
-   (a) use the Software for any commercial purpose, including but not
-       limited to providing services to third parties, charging fees,
-       integrating it into commercial products, or using it in
-       production or business operations;
-   (b) redistribute, resell, rent, lend or publicly communicate the
-       Software or any modified or derivative version (in source or
-       binary form, with or without charge);
-   (c) use the Software to access, control or monitor any other
-       person's device, account or data, or for any unauthorized
-       automation;
-   (d) use the Software in violation of applicable laws or third-party
-       terms of service (including but not limited to Tencent/WeChat
-       terms of service and Apple's license terms);
-   (e) remove or alter this license or any copyright notice.
+2. 有限许可 / Limited grant
 
-3. 免责声明（Disclaimer）
-   本软件按“现状”（AS IS）提供，不附带任何明示或默示的担保，包括但不
-   限于对适销性、特定用途适用性、不侵权及无错误的担保。在法律允许的
-   最大范围内，版权人不对因本软件或其使用、或其他交易而产生的任何
-   索赔、损害或其他责任承担责任，无论其源于合同、侵权或其他事由。
+许可方授予自然人有限、可撤销、非独占、不可转让、不可再许可的权利，
+仅供个人非商业学习、研究、测试或自用。你可在本人拥有或合法控制的
+设备上查看、复制、修改和运行本项目。涉及微信账号时，仅限本人账号。
+必须遵守适用法律及对你有约束力的第三方条款，取得所需授权并尊重
+他人隐私。
 
-   使用者自行承担使用本软件的全部风险与后果，包括但不限于微信账号
-   被限制、强制登出或出现其他异常、数据丢失、设备损坏、服务中断及
-   任何法律责任。使用者应自行确认其使用行为符合所在地法律法规及
-   微信服务条款。
+The licensor grants individuals a limited, revocable, non-exclusive,
+non-transferable and non-sublicensable right to inspect, copy, modify and
+run the Project on devices they own or lawfully control, solely for
+personal, non-commercial study, research, testing or use. Use involving a
+WeChat account is limited to your own account. Follow applicable law and
+binding third-party terms, obtain the necessary permissions and respect
+others' privacy.
 
-   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT
-   AND ERROR-FREE OPERATION. TO THE MAXIMUM EXTENT PERMITTED BY LAW,
-   THE COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES OR
-   OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-   SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE, WHETHER IN AN
-   ACTION OF CONTRACT, TORT OR OTHERWISE.
+3. 限制 / Restrictions
 
-   The user assumes all risks and consequences of using the Software,
-   including but not limited to WeChat account restrictions, forced
-   logout or other anomalies, data loss, device damage, service
-   interruption and any legal liability. The user is responsible for
-   ensuring that their use complies with applicable laws and WeChat's
-   terms of service.
+除第 4 条所列权利或许可方另行书面许可外，不得进行以下行为。
+(a) 收费、转售、出租、出借、代装、托管、提供第三方服务或用于商业
+    产品、企业生产经营。
+(b) 向第三方提供或公开传播本项目、修改版本或衍生版本，包括源码、
+    构建产物及安装包，无论是否收费。
+(c) 移除或篡改版权、许可或权利声明。
 
-4. 无关联声明（No Affiliation）
-   本软件与腾讯公司、Apple Inc. 不存在任何关联、授权、合作或背书关系。
-   文中提及的产品名称、商标归其各自权利人所有。
+本许可不允许违法使用、未经授权的自动化、监控他人、访问或控制他人
+设备或账号、未经授权处理他人信息。许可方无权代替平台、权利人或
+数据主体授权。
 
-   The Software is not affiliated with, authorized by, sponsored by or
-   endorsed by Tencent or Apple Inc. All product names and trademarks
-   mentioned are the property of their respective owners.
+Except to the extent permitted by section 4 or separate written permission
+from the licensor, you may not do any of the following.
+(a) Charge for, resell, rent, lend, install for others, host or offer the
+    Project as a service, or use it in commercial products or business
+    operations.
+(b) Supply the Project or any modified or derivative version to others
+    or distribute it publicly, including source, builds and installers,
+    whether free of charge or for payment.
+(c) Remove or alter copyright, license or rights notices.
 
-5. 终止（Termination）
-   违反本许可任何条款的，授权自动终止；使用者应立即停止使用本软件并
-   删除其持有的全部副本。
+This license does not permit unlawful use, unauthorized automation,
+monitoring others, accessing or controlling someone else's device or
+account, or processing information about others without authorization. The
+licensor cannot grant permission on behalf of platforms, rights holders or
+data subjects.
 
-   Any violation of these terms automatically terminates the license.
-   Upon termination, the user must immediately stop using the Software
-   and delete all copies in their possession.
+4. 独立权利和反馈 / Independent rights and feedback
 
-6. 权利保留（Reservation of Rights）
-   本许可并非 OSI 认可的开源许可证（OSI-approved open source
-   license），而是“源码可见、仅限个人自用”的许可。凡未在本许可中
-   明确授予的权利，均由版权人保留。
+法律规定不得排除的权利，以及许可方通过适用的托管平台条款另行授予的
+权利，继续有效。例如，若许可方公开托管本项目，平台内查看、复刻等
+权利以该平台条款为准。本条不额外授权站外再分发。允许为向维护者
+反馈问题或提交经邀请的贡献，引用必要且有权披露的最少项目片段。
+未明示授予的权利均予保留。本许可不属于 OSI 认可的开源许可。
 
-   This license is not an OSI-approved open source license; it is a
-   source-available, personal-use-only license. All rights not
-   expressly granted herein are reserved by the copyright holder.
+Rights that cannot be excluded by law and rights separately granted by the
+licensor under applicable hosting terms remain intact. For example, if the
+licensor hosts the Project publicly, the platform's terms govern viewing
+and forking there. This clause grants no additional right to redistribute
+elsewhere. To report an issue to the maintainer or submit an invited
+contribution, you may quote the minimum Project excerpts necessary that
+you are entitled to disclose. All rights not expressly granted are
+reserved. This is not an OSI-approved open source license.
+
+5. 风险、担保与责任 / Risks, warranties and liability
+
+本项目可能导致账号限制、重新登录、应用无法启动、安全防护减弱、
+隐私泄露、数据丢失或第三方索赔。请在决定使用前阅读随附的风险说明。
+
+在法律允许范围内，本项目按现状提供，许可方不作明示或默示担保，
+包括适销性、特定用途适用性、不侵权、兼容性、持续登录或完整恢复。
+许可方在法律允许的范围内排除因使用本项目产生的间接损失和可得利益
+损失的赔偿责任。各方对自身行为依法承担责任。
+
+上述限制不适用于造成人身损害的责任、因故意或重大过失造成对方财产
+损失的责任，或其他依法不得排除或限制的责任。本许可不限制第三方
+依法享有的权利或救济。
+
+The Project may cause account restrictions, renewed sign-in requests,
+launch failures, weaker safeguards, privacy exposure, data loss or
+third-party claims. Read the accompanying risk notices before deciding
+whether to use it.
+
+To the extent permitted by law, the Project is provided as is, without
+express or implied warranties, including merchantability, fitness for a
+particular purpose, non-infringement, compatibility, continued sign-in or
+full restoration. To the extent permitted by law, the licensor excludes
+liability for indirect losses and lost profits arising from use of the
+Project. Each party is responsible for its own conduct under applicable
+law.
+
+These limits do not apply to liability for personal injury, property loss
+caused to the other party intentionally or through gross negligence, or
+any liability that cannot lawfully be excluded or limited. This license
+does not limit third parties' legal rights or remedies.
+
+6. 终止 / Termination
+
+违反本许可时，依本许可取得的授权自动终止。许可方也可在法律允许的
+范围内以书面通知撤销授权，撤销仅向将来生效。授权终止后，须停止依赖
+该授权并删除仅依该授权持有的副本，但依法应当保留的材料除外。终止
+不影响独立授权、已产生的责任、合法证据保全或依法可用的救济。
+
+Breach automatically terminates the permissions granted under this
+license. Where permitted by law, the licensor may also revoke the grant
+prospectively by written notice. On termination, stop relying on these
+permissions and delete copies held solely under them, except materials
+that must be retained by law. Termination does not affect independent
+permissions, accrued liability, lawful preservation of evidence or
+available legal remedies.
+
+7. 法律适用与争议 / Governing law and disputes
+
+适用法律依相关法律适用规则确定。双方可协商解决争议，也可依法向有
+管辖权的法院起诉。本条不指定排他法院，不限制法定投诉、保全或其他
+救济。部分条款无效或不可执行时，可独立适用的其余条款继续有效。
+
+The relevant choice-of-law rules determine the governing law. Either party
+may seek an agreed resolution or bring a claim in a court with
+jurisdiction. No exclusive forum is chosen. Statutory complaints, interim
+measures and other remedies remain available. If a provision is invalid or
+unenforceable, the remaining severable provisions continue in effect.
+
+8. 文本与解释 / Text and interpretation
+
+中英文旨在表达相同含义。法律允许且两种文本无法协调时，以中文为准。
+项目说明与本许可就授权范围发生冲突时，以本许可为准。强制性法律规定
+及另行有效的授权不受影响。
+
+Both language versions are intended to convey the same meaning. If they
+cannot be reconciled, the Chinese text controls where permitted by law. If
+a project description conflicts with this license about the scope of the
+grant, this license controls. Mandatory law and other valid permissions
+remain unaffected.
