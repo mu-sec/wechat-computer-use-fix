@@ -4,11 +4,9 @@
 
 [@mu-sec](https://github.com/mu-sec) · macOS · Apple Silicon · [个人自用许可](LICENSE)
 
-微信窗口截图补丁，适用于 Apple Silicon Mac 上的 App Store 版微信。
+**解决 Codex Computer Use 和 skydive 无法正常使用微信的问题。** 微信会把聊天窗口从截图里隐藏，并可能在任务中途退出登录，导致截屏式自动化工具看不到界面、无法继续操作。这个补丁让窗口重新可以被截屏，自动化得以继续。
 
-使用 Codex Computer Use 或 skydive 时，微信有时会在任务中途退出登录。即使账号仍在线，前台的聊天窗口也可能从截图中消失。
-
-在此前出现问题的环境中，**安装补丁后，微信窗口恢复可见，后续任务也未再出现自动登出。**
+适用于 Apple Silicon Mac 上的 App Store 版微信。在之前出现问题的环境中，安装补丁后聊天窗口恢复可见，后续任务也没有再出现自动登出。
 
 ## 问题分析
 
