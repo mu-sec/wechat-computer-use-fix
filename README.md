@@ -34,6 +34,14 @@ It does not manage account sessions. Results may vary by WeChat version and acco
 
 ## Usage
 
+One-time setup per WeChat version; a one-command upgrade afterwards.
+
+| Situation | What you do |
+|---|---|
+| First install | `sudo bash install.sh` → grant permissions (guided) → scan QR once |
+| Patch gets an update | `git pull && bash update.sh` → restart WeChat. No sudo, no re-grant, no re-login |
+| WeChat gets an App Store update | Re-run `sudo bash install.sh` (the update replaces the app) |
+
 Run these commands from the project root. The scripts replace the app, change system permissions and touch directories in your home folder, so read the [disclaimer](#disclaimer) and [LICENSE](LICENSE) first.
 
 ### Requirements
