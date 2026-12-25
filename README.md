@@ -4,9 +4,9 @@ English | [简体中文](README.zh-CN.md)
 
 [@mu-sec](https://github.com/mu-sec) · macOS · Apple Silicon · [Personal Use License](LICENSE)
 
-**Fixes Codex Computer Use and skydive being unable to use WeChat properly.** WeChat hides its chat window from screenshots and can sign the account out mid-task, leaving screenshot-based agents with nothing to see or click. This patch makes the window capturable again so automation can continue.
+**Fixes Codex Computer Use and skydive being unable to use WeChat properly.** WeChat hides its chat window from screenshots and can sign the account out mid-task, leaving screenshot-based agents with nothing to see or click. This patch cuts the detection at its source: the sign-out trigger is intercepted inside WeChat, and the window stays capturable. Updating the patch is now a single `update.sh` run — no re-signing, no re-granting permissions, no re-login.
 
-For the Mac App Store version of WeChat on Apple Silicon. In the environment where we hit the problem, the chat window reappeared in screenshots after the patch was applied, and unexpected sign-outs did not recur in subsequent tasks.
+For the Mac App Store version of WeChat on Apple Silicon. In the environment where we hit the problem, the chat window reappeared in screenshots and tasks that move a virtual cursor across WeChat no longer end in a sign-out.
 
 ## What interrupted the tasks
 
