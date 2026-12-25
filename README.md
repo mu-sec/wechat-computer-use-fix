@@ -14,6 +14,8 @@ For the Mac App Store version of WeChat on Apple Silicon. In the environment whe
 
 Shortly after skydive took control of the desktop during one task, WeChat displayed an account security prompt and requested a new QR code sign-in. **The timing and content of the prompt suggest that WeChat’s anti-automation measures may have triggered the sign-out.**
 
+Later controlled experiments support this and narrow it down: two accessibility coordinate hit-tests (`AXUIElementCopyElementAtPosition` — the call a virtual cursor makes as it moves) reproduced the sign-out within seconds on a clean session, while screen capture streams, synthetic clicks, keystrokes and ordinary attribute reads did not.
+
 ### Missing chat window
 
 The chat window was in the foreground, but the screenshot showed the desktop behind it. Without the message field or Send button in the image, the tool could not identify where to click.
@@ -22,7 +24,13 @@ The main window's `NSWindow.sharingType` was `None` at the time. [Apple's docume
 
 ## What the patch changes
 
-The patch adjusts window sharing, handles changes to data directory locations after re-signing, and provides app backup and rollback. It does not manage account sessions.
+The patch installs a small dynamic library (`wxpatch.dylib`, stored in `~/.wxpatch/` and loaded through a symlink inside the app bundle so that updating it needs no re-signing). It does three things:
+
+1. **Blocks the automation signal WeChat reacts to.** Controlled experiments showed the sign-out follows coordinate hit-tests from accessibility clients (`AXUIElementCopyElementAtPosition`, the call a virtual cursor makes continuously): two such probes reproduced the sign-out, while plain screen capture, synthetic clicks, keystrokes and ordinary attribute reads did not. The library replaces the app's `accessibilityHitTest:` with an inert implementation, so WeChat's own probe handler never runs. This appears to prevent new server-side restrictions; it does not shorten one that was already issued.
+2. **Keeps the window visible in captures** by continuously forcing `NSWindow.sharingType` away from `None` (the older passive-mode symptom), and logs ScreenCaptureKit calls for diagnosis to `/tmp/wxpatch.log`.
+3. **Handles the data-directory change** that follows re-signing, and provides app backup and rollback.
+
+It does not manage account sessions. Results may vary by WeChat version and account state.
 
 ## Usage
 
@@ -65,6 +73,10 @@ If the screenshot shows the WeChat chat window and its content, the patch is wor
 ### After an App Store update
 
 Updating WeChat overwrites the patch. Quit WeChat and run `sudo bash install.sh` again. Any existing backup is left untouched; keep in mind it may be a backup of the older WeChat version from before the update.
+
+### Updating the patch only
+
+After a `git pull`, run `bash update.sh` (no sudo). It rebuilds `~/.wxpatch/wxpatch.dylib` without touching the app bundle, so signing, permissions and login state are unaffected; just restart WeChat.
 
 ### Check the backup
 

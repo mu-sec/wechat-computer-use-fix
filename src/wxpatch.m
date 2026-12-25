@@ -1,3 +1,5 @@
+// wxpatch v5:
+//  C. 【根因拦截】AX hit-test 替身（见 wx_hook_axhit）——阻断"坐标取元素"打到微信检测代码。
 // wxpatch v4:
 //  A. v3 全部保留：轮询强扭 NSWindow.sharingType(None->ReadOnly)，击穿被动模式隐形。
 //  B. 新增 ScreenCaptureKit 观测+干扰：微信用 WxSckCaptureSession/sckgrabber 在窗口
@@ -57,7 +59,10 @@ static void wx_setSharingType(id self, SEL _cmd, NSInteger type) {
     ((void (*)(id, SEL, NSInteger))g_orig_setSharingType)(self, _cmd, type);
 }
 
+static void wx_hook_axhit_actual(void);
+
 static void force_all_windows(void) {
+    wx_hook_axhit_actual();
     NSArray<NSWindow *> *wins = [NSApp windows];
     for (NSWindow *w in wins) {
         if ([w sharingType] == NSWindowSharingNone) {
@@ -180,6 +185,56 @@ static void wx_startcap(id self, SEL _cmd, id handler) {
         if (orig) orig(err);
     };
     g_orig_startcap(self, _cmd, wrap);
+}
+
+// ---------- C. AX hit-test 拦截 ----------
+// 根因：外部进程用 AXUIElementCopyElementAtPosition（虚拟光标逐点取元素）会打到
+// 微信自定义的 accessibilityHitTest: 处理器上——实测两次调用 ~16s 后账号被服务端踢线。
+// v5 把 NSApp 实际类（可能是子类）与 NSWindow 上的 accessibilityHitTest: 换成
+// 只记日志并返回 nil 的实现：微信自己的检测代码不再执行，外部看到"光标下无元素"
+// （与它主动空心化的表现一致，skydive 靠截图不受影响）。
+typedef id (*hitTest_t)(id, SEL, CGPoint);
+static hitTest_t g_orig_apphit = NULL;
+static hitTest_t g_orig_wnhit = NULL;
+static int g_hit_logged = 0;
+
+static id wx_apphit(id self, SEL _cmd, CGPoint p) {
+    if (g_hit_logged++ < 20) wxl(@"hitTest(NSApp %@) at %.0f,%.0f -> nil",
+                                 NSStringFromClass([self class]), p.x, p.y);
+    return nil;
+}
+static id wx_wnhit(id self, SEL _cmd, CGPoint p) {
+    if (g_hit_logged++ < 20) wxl(@"hitTest(NSWindow %@) at %.0f,%.0f -> nil",
+                                 NSStringFromClass([self class]), p.x, p.y);
+    return nil;
+}
+
+static void wx_hook_axhit(void) {
+    SEL sel = @selector(accessibilityHitTest:);
+    // 在 NSApplication 与 NSWindow 类上装探测替身；真正被调用的是实例所在的类，
+    // 所以我们直接在 NSApp 的实际 class 上换/加方法。
+    id nsApp = objc_getClass("NSApplication"); (void)nsApp;
+    Method mWin = class_getInstanceMethod(objc_getClass("NSWindow"), sel);
+    if (mWin) { g_orig_wnhit = (hitTest_t)method_setImplementation(mWin, (IMP)wx_wnhit); }
+    // NSApp 的类可能在第一次 hit-test 前拿不到实例（constructor 太早）；
+    // 双保险：既替换 NSApplication 上的实现（若有），也在首次 poll 时替换实际子类。
+    Method mApp = class_getInstanceMethod(objc_getClass("NSApplication"), sel);
+    if (mApp) g_orig_apphit = (hitTest_t)method_setImplementation(mApp, (IMP)wx_apphit);
+    wxl(@"AX hit-test hooked (window=%d app=%d)", g_orig_wnhit != NULL, g_orig_apphit != NULL);
+}
+
+static void wx_hook_axhit_actual(void) {
+    // 在运行时实例类上补装（处理微信用 NSApplication 子类的情况）
+    static int done = 0;
+    if (done || !NSApp) return;
+    done = 1;
+    Class cls = object_getClass(NSApp);
+    SEL sel = @selector(accessibilityHitTest:);
+    Method m = class_getInstanceMethod(cls, sel);
+    if (m && method_getImplementation(m) != (IMP)wx_apphit) {
+        g_orig_apphit = (hitTest_t)method_setImplementation(m, (IMP)wx_apphit);
+        wxl(@"AX hit-test rehook on %@", NSStringFromClass(cls));
+    }
 }
 
 static void wx_hook_sck(void) {
@@ -305,5 +360,6 @@ __attribute__((constructor)) static void wxpatch_init(void) {
     if (m) g_orig_setSharingType = method_setImplementation(m, (IMP)wx_setSharingType);
     rearm();
     wx_hook_sck();
-    wxl(@"v4 loaded poll=0.4s sck=hook+filter");
+    wx_hook_axhit();
+    wxl(@"v5 loaded poll=0.4s sck=hook+filter axhit=nil");
 }

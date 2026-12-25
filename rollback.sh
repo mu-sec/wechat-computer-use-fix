@@ -117,5 +117,6 @@ sudo -u "$REAL_USER" \
   -f "$APP"
 sudo -u "$REAL_USER" tccutil reset All "$BUNDLE" >/dev/null 2>&1 ||
   echo "未能重置系统隐私授权，请检查已有授权。" >&2
+sudo -u "$REAL_USER" rm -f "$UHOME/.wxpatch/wxpatch.dylib" 2>/dev/null || true
 
 echo "已放回应用备份。聊天数据、系统授权和登录状态不在恢复范围内，可能需要重新登录。"

@@ -28,13 +28,16 @@ echo "== 1/6 复制 app 到暂存区 ($STAGE)"
 cp -a "$APP" "$STAGE/WeChat.app"
 BIN="$STAGE/WeChat.app/Contents/MacOS/WeChat"
 
-echo "== 2/6 注入 LC_LOAD_DYLIB + 编译放置 wxpatch.dylib"
+echo "== 2/6 注入 LC_LOAD_DYLIB + 编译放置 wxpatch.dylib（dylib 住在 ~/.wxpatch，包内只留软链）"
 python3 "$DIR/tools/patch_macho.py" "$BIN" '@executable_path/../Frameworks/wxpatch.dylib' --apply
 clang -dynamiclib -framework Cocoa -arch arm64 -mmacosx-version-min=14.0 \
       -o "$STAGE/wxpatch.dylib" "$DIR/src/wxpatch.m"
 codesign -s - --force "$STAGE/wxpatch.dylib"
-/bin/cp "$STAGE/wxpatch.dylib" "$STAGE/WeChat.app/Contents/Frameworks/wxpatch.dylib"
-chmod 755 "$STAGE/WeChat.app/Contents/Frameworks/wxpatch.dylib"
+mkdir -p "$UHOME/.wxpatch"
+/bin/cp "$STAGE/wxpatch.dylib" "$UHOME/.wxpatch/wxpatch.dylib"
+chown -R "$REAL_USER":staff "$UHOME/.wxpatch"
+chmod 755 "$UHOME/.wxpatch/wxpatch.dylib"
+ln -sfn "$UHOME/.wxpatch/wxpatch.dylib" "$STAGE/WeChat.app/Contents/Frameworks/wxpatch.dylib"
 
 echo "== 3/6 生成去沙盒 entitlements"
 python3 "$DIR/tools/make_entitlements.py" "$APP" "$STAGE/ent.plist"
